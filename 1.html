@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendaftaran Berhasil</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+        }
+        .icon {
+            font-size: 50px;
+            color: #2ecc71;
+            margin-bottom: 20px;
+        }
+        h1 {
+            color: #2c3e50;
+            font-size: 24px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        p {
+            color: #7f8c8d;
+            line-height: 1.6;
+        }
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3498db;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 2s linear infinite;
+            margin: 20px auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        /* Gaya untuk hitung mundur */
+        .countdown {
+            font-size: 28px;
+            font-weight: bold;
+            color: #e74c3c;
+            margin: 15px 0;
+            letter-spacing: 2px;
+        }
+        .info-waktu {
+            font-size: 14px;
+            color: #34495e;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="icon">✔️</div>
+    <h1>Terima Kasih!</h1>
+    <p>Terima kasih sudah melakukan pendaftaran. Mohon ditunggu untuk proses selanjutnya.</p>
+    
+    <!-- Tampilan Hitung Mundur 15 Menit -->
+    <div class="countdown" id="timer">15:00</div>
+    <p class="info-waktu">Waktu tunggu estimasi proses: 15 Menit</p>
+
+    <div class="loader"></div>
+</div>
+
+<!-- Script Hitung Mundur -->
+<script>
+    // Atur waktu awal: 15 menit = 15 * 60 = 900 detik
+    let waktu = 15 * 60;
+    const timerEl = document.getElementById('timer');
+
+    function hitungMundur() {
+        const menit = Math.floor(waktu / 60);
+        const detik = waktu % 60;
+
+        // Format angka agar selalu 2 digit (misal: 09:05 bukan 9:5)
+        timerEl.textContent = 
+            (menit < 10 ? '0' : '') + menit + ':' + 
+            (detik < 10 ? '0' : '') + detik;
+
+        if (waktu === 0) {
+            timerEl.textContent = "Waktu Habis!";
+            timerEl.style.color = "#27ae60";
+            clearInterval(interval);
+        } else {
+            waktu--;
+        }
+    }
+
+    // Jalankan setiap 1 detik
+    const interval = setInterval(hitungMundur, 1000);
+</script>
+
+</body>
+</html>
